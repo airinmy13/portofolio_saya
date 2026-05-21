@@ -1,0 +1,38 @@
+@extends('layouts.admin')
+
+@section('content')
+<div class="mb-12">
+    <a href="{{ route('admin.works') }}" class="text-pink-400 text-sm font-bold hover:text-pink-300 transition-all">&larr; Back to List</a>
+    <h1 class="text-4xl font-bold mt-4">Add New <span class="text-pink-500">Work</span></h1>
+</div>
+
+<div class="glass p-10 rounded-[2.5rem] max-w-3xl">
+    <form action="{{ route('admin.works.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
+        @csrf
+        <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Project Title</label>
+            <input type="text" name="title" required placeholder="Contoh: EduGame Platform" class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 text-white focus:border-purple-600 outline-none transition-all">
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Project Link (Optional)</label>
+            <input type="url" name="link" placeholder="https://example.com" class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 text-white focus:border-purple-600 outline-none transition-all">
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Description</label>
+            <textarea name="description" required rows="4" placeholder="Jelaskan proyek ini..." class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 text-white focus:border-purple-600 outline-none transition-all"></textarea>
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Project Image (Optional)</label>
+            <input type="file" name="image" class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 text-white focus:border-purple-600 outline-none transition-all">
+            <p class="text-[10px] text-slate-500">Maksimal 2MB. Gambar akan ditampilkan di kartu proyek.</p>
+        </div>
+
+        <button type="submit" class="w-full py-5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl font-bold text-white shadow-xl shadow-purple-500/20 hover:scale-[1.02] transition-all">
+            Save Work ✨
+        </button>
+    </form>
+</div>
+@endsection

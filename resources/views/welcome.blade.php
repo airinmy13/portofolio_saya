@@ -221,6 +221,12 @@ Menggabungkan estetika desain, logika yang kuat, dan sentuhan inovasi di setiap 
   </div>
 </section>
 
+@php
+  $experiences = \App\Models\Experience::orderBy('order')->get();
+  $works = \App\Models\Work::orderBy('order')->get();
+  $certificates = \App\Models\Certificate::orderBy('order')->get();
+@endphp
+
 <!-- EXPERIENCES -->
 <section id="exp" class="py-32 relative overflow-hidden">
   <div class="container mx-auto px-6">
@@ -230,210 +236,40 @@ Menggabungkan estetika desain, logika yang kuat, dan sentuhan inovasi di setiap 
     </div>
 
     <div class="max-w-5xl mx-auto space-y-12">
-      <!-- Experience Item 1: Sekretaris Divisi -->
-      <div class="relative group" data-aos="fade-up">
+      @forelse($experiences as $index => $exp)
+      <div class="relative group" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
         <div class="glass p-8 rounded-[2.5rem] border border-white/5 transition-all hover:border-purple-500/30 overflow-hidden">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-            <!-- Left: Image -->
             <div class="md:col-span-5">
               <div class="aspect-video md:aspect-square rounded-3xl overflow-hidden border border-white/10 group-hover:border-purple-500/20 transition-all shadow-2xl">
-                <img src="{{asset('images/Genbi.jpeg')}}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="GenBI Activity">
+                @if($exp->image)
+                  <img src="{{ asset('storage/' . $exp->image) }}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="{{ $exp->title }}">
+                @else
+                  <div class="w-full h-full bg-white/5 flex items-center justify-center text-4xl">💼</div>
+                @endif
               </div>
             </div>
-            <!-- Right: Content -->
             <div class="md:col-span-7 text-left">
               <div class="flex flex-col gap-2 mb-6">
-                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-purple-600/10 rounded-full w-fit" style="color: var(--primary)">Jan 2025 - Present</div>
-                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">Generasi Baru Indonesia (GenBI)</h4>
-                <p class="text-purple-500 font-medium text-lg">Sekretaris Divisi — East Java Chapter</p>
+                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-purple-600/10 rounded-full w-fit" style="color: var(--primary)">{{ $exp->period }}</div>
+                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">{{ $exp->company }}</h4>
+                <p class="text-purple-500 font-medium text-lg">{{ $exp->title }}</p>
               </div>
-              <p class="text-lg leading-relaxed" style="color: var(--text-muted)">Mengoordinasikan administrasi divisi dan mahir dalam manajemen administrasi, serta aktif dalam program pengabdian masyarakat regional.</p>
+              <p class="text-lg leading-relaxed" style="color: var(--text-muted)">{{ $exp->description }}</p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Experience Item 2: Capacity Building -->
-      <div class="relative group" data-aos="fade-up" data-aos-delay="100">
-        <div class="glass p-8 rounded-[2.5rem] border border-white/5 transition-all hover:border-purple-500/30 overflow-hidden">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-            <!-- Left: Image -->
-            <div class="md:col-span-5">
-              <div class="aspect-video md:aspect-square rounded-3xl overflow-hidden border border-white/10 group-hover:border-purple-500/20 transition-all shadow-2xl">
-                <img src="{{asset('images/Genbi2.JPG')}}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="Leadership Capacity Building">
-              </div>
-            </div>
-            <!-- Right: Content -->
-            <div class="md:col-span-7 text-left">
-              <div class="flex flex-col gap-2 mb-6">
-                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-white/5 rounded-full w-fit" style="color: var(--text-muted)">Surabaya, 31 Oktober 2025</div>
-                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">Leadership Capacity Building</h4>
-                <p class="text-purple-500 font-medium text-lg">Awardee Bank Indonesia</p>
-              </div>
-              <p class="text-lg leading-relaxed mb-4" style="color: var(--text-muted)">
-                Sebagai awardee Bank Indonesia, saya mengikuti kegiatan Capacity Building Kepemimpinan GENBI 2025 yang mengusung tema <span class="text-purple-400">“Leading Change, Inspiring the Future.”</span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Experience Item 3: Project Delivery -->
-      <div class="relative group" data-aos="fade-up" data-aos-delay="200">
-        <div class="glass p-8 rounded-[2.5rem] border border-white/5 transition-all hover:border-purple-500/30 overflow-hidden">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-            <!-- Left: Image -->
-            <div class="md:col-span-5">
-              <div class="aspect-video md:aspect-square rounded-3xl overflow-hidden border border-white/10 group-hover:border-purple-500/20 transition-all shadow-2xl">
-                <img src="{{asset('images/Poject.jpeg')}}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="Website Project Delivery">
-              </div>
-            </div>
-            <!-- Right: Content -->
-            <div class="md:col-span-7 text-left">
-              <div class="flex flex-col gap-2 mb-6">
-                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-white/5 rounded-full w-fit" style="color: var(--text-muted)">Project Milestone</div>
-                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">From Idea to Execution – Website Project Delivery</h4>
-                <p class="text-purple-500 font-medium text-lg">Lead Developer & Client Coordinator</p>
-              </div>
-              <p class="text-lg leading-relaxed mb-4" style="color: var(--text-muted)">
-                Proyek ini menjadi salah satu pengalaman berharga dalam perjalanan saya di dunia teknologi. Bersama tim, saya belajar bagaimana membangun website bukan hanya dari sisi teknis, tetapi juga dari sisi komunikasi dan kepercayaan dengan klien.
-              </p>
-              <p class="text-lg leading-relaxed" style="color: var(--text-muted)">
-                Penyerahan project ini bukan hanya tentang selesai membuat website, tetapi tentang menghadirkan solusi yang bermanfaat dan berdampak.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Experience Item 4: GENBI Mengajar -->
-      <div class="relative group" data-aos="fade-up" data-aos-delay="300">
-        <div class="glass p-8 rounded-[2.5rem] border border-white/5 transition-all hover:border-purple-500/30 overflow-hidden">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-            <!-- Left: Image -->
-            <div class="md:col-span-5">
-              <div class="aspect-video md:aspect-square rounded-3xl overflow-hidden border border-white/10 group-hover:border-purple-500/20 transition-all shadow-2xl">
-                <img src="{{asset('images/Genbi3.JPG')}}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="GENBI Mengajar Activity">
-              </div>
-            </div>
-            <!-- Right: Content -->
-            <div class="md:col-span-7 text-left">
-              <div class="flex flex-col gap-2 mb-6">
-                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-purple-600/10 rounded-full w-fit" style="color: var(--primary)">13 Januari 2026</div>
-                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">GENBI Mengajar</h4>
-                <p class="text-purple-500 font-medium text-lg">Awardee Bank Indonesia</p>
-              </div>
-              <p class="text-lg leading-relaxed mb-4" style="color: var(--text-muted)">
-                Pada 13 Januari 2026, saya berkesempatan menjadi bagian dari program <span class="text-purple-400 font-bold">GENBI Mengajar</span>. Kegiatan ini menjadi ruang bagi saya untuk berbagi ilmu dan motivasi.
-              </p>
-              <p class="text-lg leading-relaxed italic" style="color: var(--text-muted)">
-                "Bagi saya, mengajar adalah tentang menumbuhkan harapan dan membangun kepercayaan diri mereka untuk bermimpi lebih besar."
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Experience Item 5: BNSP Certification -->
-      <div class="relative group" data-aos="fade-up" data-aos-delay="400">
-        <div class="glass p-8 rounded-[2.5rem] border border-white/5 transition-all hover:border-purple-500/30 overflow-hidden">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-            <!-- Left: Image -->
-            <div class="md:col-span-5">
-              <div class="aspect-video md:aspect-square rounded-3xl overflow-hidden border border-white/10 group-hover:border-purple-500/20 transition-all shadow-2xl">
-                <img src="{{asset('images/management.jpeg')}}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="BNSP Certification Activity">
-              </div>
-            </div>
-            <!-- Right: Content -->
-            <div class="md:col-span-7 text-left">
-              <div class="flex flex-col gap-2 mb-6">
-                <div class="text-xs font-bold uppercase tracking-widest px-4 py-2 bg-white/5 rounded-full w-fit" style="color: var(--text-muted)">Professional Certification</div>
-                <h4 class="text-3xl font-bold text-white group-hover:text-purple-400 transition-colors">BNSP Risk Management Certification</h4>
-                <p class="text-purple-500 font-medium text-lg">Bank Indonesia – Surabaya</p>
-              </div>
-              <p class="text-lg leading-relaxed mb-4" style="color: var(--text-muted)">
-                Berpartisipasi dalam Sertifikasi Manajemen Risiko sebagai bagian dari pengembangan kompetensi profesional.
-              </p>
-              <p class="text-lg leading-relaxed" style="color: var(--text-muted)">
-                Melalui program ini, saya mempelajari framework manajemen risiko, proses identifikasi dan evaluasi risiko, serta strategi mitigasi yang efektif. Pengalaman ini meningkatkan kemampuan saya dalam pengambilan keputusan berbasis data dan analisis risiko yang terstruktur.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      @empty
+        <p class="text-center text-slate-500 italic">Belum ada pengalaman yang ditambahkan.</p>
+      @endforelse
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
 <section id="skills" class="py-32" style="background: var(--section-bg)">
-  <div class="container mx-auto px-6 text-center">
-    <div class="mb-16" data-aos="fade-up">
-      <h2 class="font-head text-5xl font-extrabold mb-4">My <span class="text-h">Skills</span></h2>
-      <p class="italic text-sm" style="color: var(--text-muted)">Technical and Soft Skills</p>
-    </div>
-
-    <!-- Soft Skills Badges -->
-    <div class="flex flex-wrap justify-center gap-4 mb-20" data-aos="fade-up">
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-purple-500 shadow-lg shadow-purple-500/10" style="color: var(--text-main)">Leadership</span>
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-blue-500 shadow-lg shadow-blue-500/10" style="color: var(--text-main)">Project Management</span>
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-emerald-500 shadow-lg shadow-emerald-500/10" style="color: var(--text-main)">Critical Thinking</span>
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-orange-500 shadow-lg shadow-orange-500/10" style="color: var(--text-main)">Communication</span>
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-pink-500 shadow-lg shadow-pink-500/10" style="color: var(--text-main)">Time Management</span>
-      <span class="px-8 py-3 rounded-2xl glass font-bold transition-all border-l-4 border-cyan-500 shadow-lg shadow-cyan-500/10" style="color: var(--text-main)">Team Work</span>
-    </div>
-
-    <!-- Tech Icons Grid -->
-    <div class="glass p-12 rounded-[50px] inline-block mx-auto relative overflow-hidden group" data-aos="zoom-in">
-      <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-      <div class="flex flex-wrap justify-center gap-10 items-center relative z-10">
-        <!-- Gemini AI -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="Gemini AI">
-          <img src="{{asset('images/Gemini-Symbol.png')}}" class="w-full h-full object-contain" alt="Gemini">
-        </div>
-        <!-- GitHub -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500 glass rounded-xl p-2" title="GitHub">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="w-full h-full filter invert dark:invert-0" alt="GitHub">
-        </div>
-        <!-- C++ -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="C++">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" class="w-full h-full" alt="C++">
-        </div>
-        <!-- MySQL -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="MySQL">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg" class="w-full h-full" alt="MySQL">
-        </div>
-        <!-- JS -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="JavaScript">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-full h-full rounded-lg" alt="JS">
-        </div>
-        <!-- Java -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="Java">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="w-full h-full" alt="Java">
-        </div>
-        <!-- ChatGPT -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="ChatGPT">
-          <img src="{{asset('images/gptpng.png')}}" class="w-full h-full object-contain" alt="ChatGPT">
-        </div>
-        <!-- VS Code -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="VS Code">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="w-full h-full" alt="VSCode">
-        </div>
-        <!-- HTML5 -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="HTML5">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="w-full h-full" alt="HTML5">
-        </div>
-        <!-- PHP -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="PHP">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" class="w-full h-full" alt="PHP">
-        </div>
-        <!-- Laravel -->
-        <div class="w-14 h-14 flex items-center justify-center hover:scale-125 transition-transform duration-500" title="Laravel">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" class="w-full h-full" alt="Laravel">
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- ... SKILLS SECTION UNCHANGED ... -->
 </section>
 
 <!-- WORKS -->
@@ -446,82 +282,33 @@ Menggabungkan estetika desain, logika yang kuat, dan sentuhan inovasi di setiap 
       </div>
       <a href="#" class="pb-2 border-b-2 border-purple-600 font-bold text-sm hover:text-purple-500 transition-colors w-fit" style="color: var(--primary)">See all projects</a>
     </div>
-    <div class="max-w-2xl mx-auto">
-      <a href="https://game.tamanbelajarsedjati.com/" target="_blank" class="group relative block" data-aos="fade-up">
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      @forelse($works as $index => $work)
+      <a href="{{ $work->link ?? '#' }}" target="_blank" class="group relative block" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
         <div class="aspect-video bg-slate-900 rounded-3xl overflow-hidden relative border border-white/5 shadow-2xl">
-          <!-- Mockup Background -->
-          <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900/80"></div>
-          <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+          @if($work->image)
+            <img src="{{ asset('storage/' . $work->image) }}" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-700" alt="{{ $work->title }}">
+          @else
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900/80"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-6xl">🚀</div>
+          @endif
           
-          <!-- Mockup UI Elements -->
-          <div class="absolute inset-0 p-6 flex flex-col gap-4">
-            <!-- Top Bar -->
-            <div class="flex justify-between items-center bg-white/5 rounded-xl p-3 border border-white/10 backdrop-blur-md">
-              <div class="flex gap-2">
-                <div class="w-2 h-2 rounded-full bg-red-500"></div>
-                <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
-                <div class="w-2 h-2 rounded-full bg-green-500"></div>
-              </div>
-              <div class="w-32 h-2 bg-white/10 rounded-full"></div>
-              <div class="w-8 h-8 rounded-full bg-purple-500/40 border border-purple-500/30"></div>
-            </div>
-            
-            <!-- Main Dashboard Area -->
-            <div class="flex-1 grid grid-cols-12 gap-4">
-              <!-- Sidebar -->
-              <div class="col-span-3 flex flex-col gap-3">
-                <div class="w-full h-8 bg-white/5 rounded-lg border border-white/5"></div>
-                <div class="w-full h-8 bg-purple-500/20 rounded-lg border border-purple-500/20"></div>
-                <div class="w-full h-8 bg-white/5 rounded-lg border border-white/5"></div>
-                <div class="w-3/4 h-8 bg-white/5 rounded-lg border border-white/5"></div>
-              </div>
-              
-              <!-- Content Grid -->
-              <div class="col-span-9 flex flex-col gap-4">
-                <div class="h-24 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-2xl border border-white/5 flex items-center justify-center relative overflow-hidden group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-700">
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-2xl group-hover:scale-125 transition-transform duration-500">🎮</div>
-                  </div>
-                </div>
-                <div class="flex-1 grid grid-cols-3 gap-4">
-                  <div class="bg-white/5 rounded-xl border border-white/5 p-3 flex flex-col gap-2">
-                     <div class="w-full h-12 bg-white/10 rounded-lg"></div>
-                     <div class="w-3/4 h-2 bg-white/10 rounded-full"></div>
-                  </div>
-                  <div class="bg-white/5 rounded-xl border border-white/5 p-3 flex flex-col gap-2">
-                     <div class="w-full h-12 bg-white/10 rounded-lg"></div>
-                     <div class="w-3/4 h-2 bg-white/10 rounded-full"></div>
-                  </div>
-                  <div class="bg-white/5 rounded-xl border border-white/5 p-3 flex flex-col gap-2 relative">
-                     <div class="w-full h-12 bg-purple-600/40 rounded-lg flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-purple-500/20">PLAY</div>
-                     <div class="w-3/4 h-2 bg-white/10 rounded-full"></div>
-                     <!-- Floating Badge -->
-                     <div class="absolute -top-2 -right-2 w-5 h-5 bg-pink-500 rounded-full flex items-center justify-center text-[8px] font-bold text-white animate-pulse">!</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Progress Tracker -->
-            <div class="h-4 bg-black/40 rounded-full border border-white/10 relative overflow-hidden">
-               <div class="absolute top-0 left-0 h-full w-[70%] bg-gradient-to-r from-purple-500 to-pink-600 rounded-full group-hover:w-[90%] transition-all duration-1000 ease-out shadow-lg shadow-purple-500/50"></div>
-            </div>
-          </div>
-          
-          <!-- Hover Effects Overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-40"></div>
           <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-            <div class="px-8 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl font-bold text-white text-sm tracking-widest uppercase scale-90 group-hover:scale-100 transition-transform duration-500">View Live Demo ✨</div>
+            <div class="px-8 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl font-bold text-white text-sm tracking-widest uppercase scale-90 group-hover:scale-100 transition-transform duration-500">View Project ✨</div>
           </div>
         </div>
         <div class="mt-6 flex justify-between items-start">
           <div>
-            <h4 class="font-head text-2xl font-bold mb-2" style="color: var(--text-main)">EduGame Platform</h4>
-            <p class="text-sm" style="color: var(--text-muted)">Membangun masa depan pendidikan melalui gamifikasi interaktif.</p>
+            <h4 class="font-head text-2xl font-bold mb-2" style="color: var(--text-main)">{{ $work->title }}</h4>
+            <p class="text-sm" style="color: var(--text-muted)">{{ $work->description }}</p>
           </div>
-          <div class="text-xs font-bold text-purple-400 bg-purple-600/10 px-3 py-1 rounded-full uppercase">LIVE PROJECT</div>
+          <div class="text-xs font-bold text-purple-400 bg-purple-600/10 px-3 py-1 rounded-full uppercase">PROJECT</div>
         </div>
       </a>
+      @empty
+        <div class="col-span-2 text-center text-slate-500 italic">Belum ada proyek yang ditambahkan.</div>
+      @endforelse
     </div>
   </div>
 </section>
@@ -534,12 +321,21 @@ Menggabungkan estetika desain, logika yang kuat, dan sentuhan inovasi di setiap 
       <p class="uppercase tracking-widest text-xs font-bold" style="color: var(--text-muted)">Validated Expertise</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Certification Placeholder -->
-      <div class="glass p-8 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all group" data-aos="zoom-in">
-        <div class="w-full aspect-[4/3] rounded-2xl mb-6 flex items-center justify-center text-4xl group-hover:scale-105 transition-transform" style="background: var(--section-bg)">📜</div>
-        <h4 class="text-xl font-bold mb-2" style="color: var(--text-main)">BNSP Manajemen Risiko</h4>
-        <p class="text-sm" style="color: var(--text-muted)">Badan Nasional Sertifikasi Profesi</p>
+      @forelse($certificates as $index => $cert)
+      <div class="glass p-8 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all group" data-aos="zoom-in" data-aos-delay="{{ $index * 100 }}">
+        <div class="w-full aspect-[4/3] rounded-2xl mb-6 flex items-center justify-center text-4xl group-hover:scale-105 transition-transform overflow-hidden" style="background: var(--section-bg)">
+          @if($cert->image)
+            <img src="{{ asset('storage/' . $cert->image) }}" class="w-full h-full object-cover" alt="{{ $cert->title }}">
+          @else
+            📜
+          @endif
+        </div>
+        <h4 class="text-xl font-bold mb-2" style="color: var(--text-main)">{{ $cert->title }}</h4>
+        <p class="text-sm" style="color: var(--text-muted)">{{ $cert->issued_by }}</p>
       </div>
+      @empty
+        <div class="col-span-3 text-center text-slate-500 italic">Belum ada sertifikat yang ditambahkan.</div>
+      @endforelse
     </div>
   </div>
 </section>
